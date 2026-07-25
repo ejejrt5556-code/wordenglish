@@ -1,0 +1,115 @@
+@import "tailwindcss";
+
+@layer utilities {
+  .font-gaegu {
+    font-family: 'Gaegu', cursive, sans-serif;
+  }
+  .font-gowun {
+    font-family: 'Gowun Dodum', sans-serif;
+  }
+  .font-gamja {
+    font-family: 'Gamja Flower', cursive, sans-serif;
+  }
+
+  /* Natural Tones 3D Tactile Buttons */
+  .btn-3d-pink {
+    background-color: #F472B6;
+    color: #ffffff;
+    border-radius: 24px;
+    font-weight: 900;
+    border-bottom: 4px solid #DB2777;
+    box-shadow: 0 10px 25px rgba(244, 114, 182, 0.35);
+    transition: all 0.15s ease-in-out;
+  }
+  .btn-3d-pink:active {
+    transform: translateY(2px);
+    border-bottom-width: 0px;
+  }
+
+  .btn-3d-indigo {
+    background-color: #6366F1;
+    color: #ffffff;
+    border-radius: 20px;
+    font-weight: 800;
+    border-bottom: 4px solid #4338CA;
+    box-shadow: 0 8px 20px rgba(99, 102, 241, 0.3);
+    transition: all 0.15s ease-in-out;
+  }
+  .btn-3d-indigo:active {
+    transform: translateY(2px);
+    border-bottom-width: 0px;
+  }
+
+  .btn-3d-amber {
+    background-color: #F59E0B;
+    color: #ffffff;
+    border-radius: 20px;
+    font-weight: 800;
+    border-bottom: 4px solid #D97706;
+    box-shadow: 0 8px 20px rgba(245, 158, 11, 0.3);
+    transition: all 0.15s ease-in-out;
+  }
+  .btn-3d-amber:active {
+    transform: translateY(2px);
+    border-bottom-width: 0px;
+  }
+}
+
+/* Custom 3D Card Flip styles */
+.perspective-1000 {
+  perspective: 1000px;
+}
+.transform-style-3d {
+  transform-style: preserve-3d;
+}
+.backface-hidden {
+  backface-visibility: hidden;
+}
+.rotate-y-180 {
+  transform: rotateY(180deg);
+}
+
+/* Custom animations */
+@keyframes floatSlow {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-8px) rotate(1deg); }
+}
+
+@keyframes pulseSoft {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.03); }
+}
+
+@keyframes bounceCute {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+.animate-float {
+  animation: floatSlow 4s ease-in-out infinite;
+}
+
+.animate-pulse-soft {
+  animation: pulseSoft 2.5s ease-in-out infinite;
+}
+
+.animate-bounce-cute {
+  animation: bounceCute 1.2s ease-in-out infinite;
+}
+
+/* Soft custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #FFF8F0;
+  border-radius: 10px;
+}
+::-webkit-scrollbar-thumb {
+  background: #E8D5C4;
+  border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #D8BFD8;
+}

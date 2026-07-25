@@ -1,0 +1,6 @@
+{
+  "name": "중3 영어 단어 학습",
+  "description": "중학교 3학년 필수 영어 단어 학습과 재미있는 레벨업, 뽑기, 미션, 배지 시스템을 갖춘 게이미피케이션 단어장",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
