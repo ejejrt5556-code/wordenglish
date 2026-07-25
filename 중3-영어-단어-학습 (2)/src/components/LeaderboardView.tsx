@@ -107,40 +107,40 @@ export const LeaderboardView: React.FC<LeaderboardViewProps> = ({ user }) => {
       </div>
 
       {/* Full Leaderboard List */}
-      <div className="bg-white border-2 border-pink-100 rounded-3xl p-4 shadow-sm space-y-2">
+      <div className="bg-white rounded-[32px] border-4 border-[#FFFBEB] p-4 shadow-sm space-y-2.5">
         {rankedEntries.map((entry) => (
           <div
             key={entry.id}
-            className={`p-3 rounded-2xl flex items-center justify-between gap-3 transition-all ${
+            className={`p-3.5 rounded-[20px] flex items-center justify-between gap-3 transition-all ${
               entry.isUser
-                ? 'bg-pink-100/80 border-2 border-pink-300 shadow-xs'
-                : 'bg-gray-50/70 border border-gray-100 hover:bg-gray-100/60'
+                ? 'bg-pink-50 border-2 border-pink-200 shadow-xs scale-[1.02]'
+                : 'bg-white border border-gray-100 hover:bg-pink-50/30'
             }`}
           >
             <div className="flex items-center gap-3">
-              <span className={`w-7 h-7 rounded-xl font-extrabold text-xs flex items-center justify-center ${
-                entry.rank === 1 ? 'bg-amber-400 text-white' : entry.rank === 2 ? 'bg-slate-300 text-slate-800' : entry.rank === 3 ? 'bg-amber-200 text-amber-800' : 'bg-gray-200 text-gray-600'
+              <span className={`w-8 h-8 rounded-full font-black text-xs flex items-center justify-center shrink-0 ${
+                entry.rank === 1 ? 'bg-yellow-400 text-white' : entry.rank === 2 ? 'bg-gray-200 text-gray-600' : entry.rank === 3 ? 'bg-orange-100 text-orange-400' : 'bg-gray-100 text-gray-500'
               }`}>
                 {entry.rank}
               </span>
 
-              <div className={`w-10 h-10 rounded-xl ${entry.avatarBg} text-xl flex items-center justify-center shrink-0 border border-black/5`}>
+              <div className={`w-10 h-10 rounded-2xl ${entry.avatarBg} text-xl flex items-center justify-center shrink-0 border border-black/5`}>
                 {entry.avatarEmoji}
               </div>
 
-              <div>
-                <h4 className={`font-bold text-sm ${entry.isUser ? 'text-pink-950 font-extrabold' : 'text-gray-800'}`}>
+              <div className="min-w-0">
+                <h4 className={`font-black text-xs sm:text-sm truncate ${entry.isUser ? 'text-gray-800' : 'text-gray-700'}`}>
                   {entry.name}
                 </h4>
-                <span className="text-[11px] text-gray-500 font-medium">{entry.badgeTitle}</span>
+                <span className="text-[10px] text-gray-400 font-bold">{entry.badgeTitle}</span>
               </div>
             </div>
 
-            <div className="text-right">
-              <p className="font-extrabold text-sm text-pink-600">
-                {entry.weeklyScore.toLocaleString()}점
+            <div className="text-right shrink-0">
+              <p className="font-black text-xs sm:text-sm text-yellow-600">
+                {entry.weeklyScore.toLocaleString()} pts
               </p>
-              <p className="text-[10px] text-gray-400">Lv.{entry.level}</p>
+              <p className="text-[10px] text-gray-400 font-bold">Lv.{entry.level}</p>
             </div>
           </div>
         ))}

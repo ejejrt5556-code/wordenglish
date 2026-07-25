@@ -45,26 +45,28 @@ export const DailyQuestsView: React.FC<DailyQuestsViewProps> = ({
           return (
             <div
               key={quest.id}
-              className={`p-5 rounded-3xl border-2 transition-all shadow-sm flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 ${
+              className={`p-5 rounded-[28px] border-2 transition-all shadow-xs flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 ${
                 quest.claimed
-                  ? 'bg-gray-50 border-gray-200 opacity-75'
+                  ? 'bg-gray-50 border-gray-200/80 opacity-70'
                   : quest.completed
-                  ? 'bg-gradient-to-r from-emerald-50 via-teal-50 to-emerald-100/60 border-emerald-300 shadow-md'
-                  : 'bg-white border-pink-100 hover:border-pink-200'
+                  ? 'bg-emerald-50/80 border-emerald-200 shadow-sm'
+                  : 'bg-white border-orange-100 hover:border-orange-200'
               }`}
             >
               {/* Left Info */}
               <div className="flex items-start gap-3.5 flex-1 w-full">
-                <div className="w-12 h-12 rounded-2xl bg-pink-100 text-2xl flex items-center justify-center shrink-0 shadow-2xs">
+                <div className="w-12 h-12 rounded-2xl bg-orange-50 border border-orange-100 text-2xl flex items-center justify-center shrink-0 shadow-2xs">
                   {quest.icon}
                 </div>
 
                 <div className="flex-1 min-w-0">
                   <div className="flex items-center gap-2">
-                    <h4 className="font-bold text-gray-800 text-base">{quest.title}</h4>
+                    <h4 className={`font-black text-base ${quest.claimed ? 'text-gray-400 line-through' : 'text-gray-800'}`}>
+                      {quest.title}
+                    </h4>
                     {quest.completed && !quest.claimed && (
-                      <span className="text-[10px] bg-emerald-500 text-white font-extrabold px-2 py-0.5 rounded-full animate-pulse">
-                        달성 완료!
+                      <span className="text-[9px] bg-emerald-500 text-white font-black px-2 py-0.5 rounded-full uppercase tracking-wider">
+                        달성!
                       </span>
                     )}
                   </div>
@@ -72,27 +74,25 @@ export const DailyQuestsView: React.FC<DailyQuestsViewProps> = ({
 
                   {/* Progress Bar */}
                   <div className="mt-3">
-                    <div className="flex justify-between text-[11px] font-bold text-gray-600 mb-1">
+                    <div className="flex justify-between text-[10px] font-black text-gray-500 mb-1">
                       <span>진행도</span>
                       <span>{quest.current} / {quest.target} ({progressPercent}%)</span>
                     </div>
-                    <div className="w-full h-2.5 bg-gray-100 rounded-full overflow-hidden p-0.5 border border-black/5">
+                    <div className="w-full h-2.5 bg-gray-100 rounded-full overflow-hidden p-0.5 border border-gray-200/50">
                       <div
-                        className="h-full bg-gradient-to-r from-emerald-400 to-teal-500 rounded-full transition-all duration-300"
+                        className="h-full bg-gradient-to-r from-orange-400 to-amber-400 rounded-full transition-all duration-300"
                         style={{ width: `${progressPercent}%` }}
                       />
                     </div>
                   </div>
 
                   {/* Rewards Preview */}
-                  <div className="flex items-center gap-3 mt-3 text-xs font-bold">
-                    <span className="flex items-center gap-1 text-amber-600 bg-amber-50 px-2 py-0.5 rounded-md border border-amber-200">
-                      <Coins className="w-3.5 h-3.5 text-amber-500" />
-                      +{quest.rewardCoin} 코인
+                  <div className="flex items-center gap-2.5 mt-3 text-xs font-black">
+                    <span className="flex items-center gap-1 text-yellow-700 bg-yellow-50 px-2.5 py-0.5 rounded-full border border-yellow-200/60">
+                      💰 +{quest.rewardCoin}
                     </span>
-                    <span className="flex items-center gap-1 text-purple-600 bg-purple-50 px-2 py-0.5 rounded-md border border-purple-200">
-                      <Sparkles className="w-3.5 h-3.5 text-purple-500" />
-                      +{quest.rewardExp} EXP
+                    <span className="flex items-center gap-1 text-pink-600 bg-pink-50 px-2.5 py-0.5 rounded-full border border-pink-200/60">
+                      ✨ +{quest.rewardExp} EXP
                     </span>
                   </div>
                 </div>
@@ -103,15 +103,15 @@ export const DailyQuestsView: React.FC<DailyQuestsViewProps> = ({
                 {quest.claimed ? (
                   <button
                     disabled
-                    className="w-full sm:w-auto px-4 py-2.5 bg-gray-200 text-gray-500 rounded-2xl text-xs font-bold cursor-not-allowed flex items-center justify-center gap-1"
+                    className="w-full sm:w-auto px-4 py-2 bg-gray-200 text-gray-400 rounded-2xl text-xs font-black cursor-not-allowed flex items-center justify-center gap-1"
                   >
                     <CheckCircle2 className="w-4 h-4 text-gray-400" />
-                    <span>보상 수령 완료</span>
+                    <span>수령 완료</span>
                   </button>
                 ) : quest.completed ? (
                   <button
                     onClick={() => handleClaim(quest)}
-                    className="w-full sm:w-auto px-5 py-2.5 bg-gradient-to-r from-emerald-500 to-teal-500 text-white rounded-2xl text-xs font-bold shadow-md hover:from-emerald-600 hover:to-teal-600 active:scale-95 transition-all flex items-center justify-center gap-1.5 animate-bounce-cute"
+                    className="w-full sm:w-auto px-5 py-2.5 bg-emerald-500 text-white rounded-[20px] text-xs font-black shadow-[0_6px_16px_rgba(16,185,129,0.3)] border-b-4 border-emerald-700 active:translate-y-1 active:border-b-0 transition-all flex items-center justify-center gap-1.5"
                   >
                     <Gift className="w-4 h-4" />
                     <span>보상 받기</span>
@@ -119,7 +119,7 @@ export const DailyQuestsView: React.FC<DailyQuestsViewProps> = ({
                 ) : (
                   <button
                     disabled
-                    className="w-full sm:w-auto px-4 py-2.5 bg-gray-100 text-gray-400 border border-gray-200 rounded-2xl text-xs font-bold cursor-not-allowed"
+                    className="w-full sm:w-auto px-4 py-2 bg-gray-100 text-gray-400 border border-gray-200 rounded-2xl text-xs font-black cursor-not-allowed"
                   >
                     진행 중
                   </button>

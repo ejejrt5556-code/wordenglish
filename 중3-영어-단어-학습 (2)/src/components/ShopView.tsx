@@ -87,40 +87,40 @@ export const ShopView: React.FC<ShopViewProps> = ({
       </div>
 
       {/* Category Tabs */}
-      <div className="flex items-center gap-2 bg-pink-100/60 p-1.5 rounded-2xl mb-6">
+      <div className="flex items-center gap-2 bg-white/80 p-1.5 rounded-[24px] border-2 border-gray-100 mb-6">
         <button
           onClick={() => setActiveTab('avatars')}
-          className={`flex-1 py-2 px-3 rounded-xl text-xs font-bold transition-all flex items-center justify-center gap-1.5 ${
+          className={`flex-1 py-2.5 px-3 rounded-[18px] text-xs font-black transition-all flex items-center justify-center gap-1.5 ${
             activeTab === 'avatars'
-              ? 'bg-white text-pink-700 shadow-xs'
-              : 'text-gray-600 hover:text-gray-900'
+              ? 'bg-pink-400 text-white shadow-[0_4px_12px_rgba(244,114,182,0.3)]'
+              : 'text-gray-500 hover:text-gray-800'
           }`}
         >
-          <UserCheck className="w-4 h-4 text-pink-500" />
+          <UserCheck className="w-4 h-4" />
           <span>캐릭터 아바타</span>
         </button>
 
         <button
           onClick={() => setActiveTab('themes')}
-          className={`flex-1 py-2 px-3 rounded-xl text-xs font-bold transition-all flex items-center justify-center gap-1.5 ${
+          className={`flex-1 py-2.5 px-3 rounded-[18px] text-xs font-black transition-all flex items-center justify-center gap-1.5 ${
             activeTab === 'themes'
-              ? 'bg-white text-pink-700 shadow-xs'
-              : 'text-gray-600 hover:text-gray-900'
+              ? 'bg-purple-500 text-white shadow-[0_4px_12px_rgba(168,85,247,0.3)]'
+              : 'text-gray-500 hover:text-gray-800'
           }`}
         >
-          <Palette className="w-4 h-4 text-purple-500" />
-          <span>파스텔 테마</span>
+          <Palette className="w-4 h-4" />
+          <span>컬러 테마</span>
         </button>
 
         <button
           onClick={() => setActiveTab('consumables')}
-          className={`flex-1 py-2 px-3 rounded-xl text-xs font-bold transition-all flex items-center justify-center gap-1.5 ${
+          className={`flex-1 py-2.5 px-3 rounded-[18px] text-xs font-black transition-all flex items-center justify-center gap-1.5 ${
             activeTab === 'consumables'
-              ? 'bg-white text-pink-700 shadow-xs'
-              : 'text-gray-600 hover:text-gray-900'
+              ? 'bg-amber-400 text-amber-950 shadow-[0_4px_12px_rgba(251,191,36,0.3)]'
+              : 'text-gray-500 hover:text-gray-800'
           }`}
         >
-          <ShoppingBag className="w-4 h-4 text-amber-500" />
+          <ShoppingBag className="w-4 h-4" />
           <span>소모품 아이템</span>
         </button>
       </div>
@@ -134,23 +134,23 @@ export const ShopView: React.FC<ShopViewProps> = ({
             return (
               <div
                 key={av.id}
-                className={`bg-white border-2 rounded-3xl p-4 flex flex-col justify-between shadow-xs hover:shadow-md transition-all ${
+                className={`bg-white border-2 rounded-[28px] p-5 flex flex-col justify-between shadow-xs hover:shadow-md transition-all ${
                   isEquipped
-                    ? 'border-pink-500 ring-2 ring-pink-200'
+                    ? 'border-pink-400 ring-4 ring-pink-100'
                     : av.unlocked
                     ? 'border-emerald-200'
-                    : 'border-gray-200'
+                    : 'border-orange-100'
                 }`}
               >
                 <div>
                   <div
-                    className={`w-20 h-20 mx-auto rounded-2xl bg-gradient-to-br ${av.bgGradient} flex items-center justify-center text-4xl shadow-inner mb-3`}
+                    className={`w-20 h-20 mx-auto rounded-3xl bg-gradient-to-br ${av.bgGradient} flex items-center justify-center text-4xl shadow-xs mb-3 border border-black/5`}
                   >
                     {av.emoji}
                   </div>
 
-                  <h4 className="font-bold text-center text-gray-800 text-base">{av.name}</h4>
-                  <p className="text-xs text-gray-500 text-center mt-1 min-h-[32px]">
+                  <h4 className="font-black text-center text-gray-800 text-base">{av.name}</h4>
+                  <p className="text-xs text-gray-400 text-center mt-1 min-h-[32px] font-bold">
                     {av.description}
                   </p>
                 </div>
@@ -159,7 +159,7 @@ export const ShopView: React.FC<ShopViewProps> = ({
                   {isEquipped ? (
                     <button
                       disabled
-                      className="w-full py-2 bg-pink-100 text-pink-700 font-bold text-xs rounded-xl flex items-center justify-center gap-1"
+                      className="w-full py-2.5 bg-pink-50 text-pink-600 font-black text-xs rounded-[16px] border border-pink-200 flex items-center justify-center gap-1"
                     >
                       <CheckCircle2 className="w-4 h-4" />
                       <span>착용 중</span>
@@ -167,7 +167,7 @@ export const ShopView: React.FC<ShopViewProps> = ({
                   ) : av.unlocked ? (
                     <button
                       onClick={() => handleBuyAvatar(av)}
-                      className="w-full py-2 bg-emerald-500 hover:bg-emerald-600 text-white font-bold text-xs rounded-xl shadow-xs transition-colors"
+                      className="w-full py-2.5 bg-emerald-500 text-white font-black text-xs rounded-[16px] shadow-[0_4px_12px_rgba(16,185,129,0.3)] border-b-4 border-emerald-700 active:translate-y-1 active:border-b-0 transition-all"
                     >
                       착용하기
                     </button>
@@ -175,9 +175,9 @@ export const ShopView: React.FC<ShopViewProps> = ({
                     <button
                       onClick={() => handleBuyAvatar(av)}
                       disabled={user.coins < av.price}
-                      className={`w-full py-2 rounded-xl font-bold text-xs shadow-xs transition-all flex items-center justify-center gap-1 ${
+                      className={`w-full py-2.5 rounded-[16px] font-black text-xs transition-all flex items-center justify-center gap-1 ${
                         user.coins >= av.price
-                          ? 'bg-amber-400 hover:bg-amber-500 text-amber-950'
+                          ? 'bg-amber-400 text-amber-950 border-b-4 border-amber-600 active:translate-y-1 active:border-b-0 shadow-xs'
                           : 'bg-gray-100 text-gray-400 cursor-not-allowed'
                       }`}
                     >
